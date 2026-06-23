@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Руки — админ-панель</title>
+<link rel="stylesheet" href="admin.css?v=3">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">✋</div>
+    <h1>Админ-панель «Руки»</h1>
+    <p>Управление заказами и отзывами</p>
+    <label>Ключ доступа<input type="password" id="admin-key" placeholder="Введите ключ" autocomplete="off"></label>
+    <button class="btn btn-primary btn-block" id="login-btn">Войти</button>
+    <p class="login-hint">Демо-ключ: <code>hands2026</code></p>
+    <a href="index.html" class="back-link">← К приложению</a>
+  </div>
+</div>
+
+<div id="admin-app" class="admin-app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span>✋</span> Руки Admin
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="dashboard">📊 Дашборд</button>
+      <button class="nav-btn" data-tab="orders">📋 Заказы</button>
+      <button class="nav-btn" data-tab="reviews">⭐ Отзывы</button>
+    </nav>
+    <div class="sidebar-foot">
+      <a href="index.html">Открыть приложение</a>
+      <button id="logout-btn">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main-head">
+      <h2 id="page-title">Дашборд</h2>
+      <button class="btn btn-sm" id="refresh-btn">Обновить</button>
+    </header>
+
+    <!-- Дашборд -->
+    <section class="tab active" id="tab-dashboard">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="panel">
+        <h3>Заказы по городам</h3>
+        <div class="city-stats-grid" id="city-stats-grid"></div>
+      </div>
+      <div class="panel">
+        <h3>Последние заказы</h3>
+        <div id="dashboard-orders"></div>
+      </div>
+    </section>
+
+    <!-- Заказы -->
+    <section class="tab" id="tab-orders">
+      <div class="toolbar">
+        <div class="city-filters" id="city-filters"></div>
+        <div class="filter-tabs" id="status-filters">
+          <button class="filter-tab active" data-status="all">Все</button>
+          <button class="filter-tab" data-status="pending">Ожидают</button>
+          <button class="filter-tab" data-status="confirmed">Назначены</button>
+          <button class="filter-tab" data-status="done">Выполнены</button>
+        </div>
+        <input type="search" id="order-search" placeholder="Поиск по имени, телефону, адресу…">
+      </div>
+      <div id="orders-table"></div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="tab" id="tab-reviews">
+      <div class="city-filters" id="reviews-city-filters"></div>
+      <div id="reviews-list" class="reviews-list"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="admin.js?v=3"></script>
+</body>
+</html>

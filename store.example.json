@@ -1,0 +1,24 @@
+{
+  "orders": [
+    {
+      "id": 1718000000001,
+      "city": "Москва",
+      "cityId": "moscow",
+      "items": [{ "title": "Установить люстру", "price": 2100, "qty": 1 }],
+      "total": 2100,
+      "address": "ул. Примерная, 1",
+      "fullAddress": "Москва, ул. Примерная, 1",
+      "name": "Иван",
+      "phone": "+7 900 000-00-01",
+      "date": "2026-06-10",
+      "time": "15:00 – 18:00",
+      "comment": "",
+      "status": "done",
+      "master": "Мастер Иван",
+      "created": "08.06.2026",
+      "completedAt": "10.06.2026",
+      "rating": null
+    }
+  ],
+  "reviews": []
+}

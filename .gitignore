@@ -1,0 +1,15 @@
+# Локальные данные заказов (телефоны, адреса клиентов)
+store.json
+
+# Python
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
